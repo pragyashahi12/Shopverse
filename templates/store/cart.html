@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<main class="container py-5">
+    <h1 class="section-title mb-4">Your Shopping Cart</h1>
+    {% for message in messages %}
+        <div class="alert alert-info">{{ message }}</div>
+    {% endfor %}
+    {% if cart_items %}
+        <div class="row g-4">
+            <div class="col-lg-8">
+                {% for item in cart_items %}
+                    <div class="cart-item mb-3">
+                        <div class="row align-items-center g-3">
+                            <div class="col-4 col-md-3">
+                                {% if item.product.image %}
+                                    <img
+                                        src="{{ item.product.image.url }}"
+                                        alt="{{ item.product.name }}"
+                                        class="cart-image"
+                                    >
+                                {% else %}
+                                    <div class="cart-placeholder">
+                                        {{ item.product.name|first }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-8 col-md-9">
+                                <h2 class="cart-product-name">
+                                    {{ item.product.name }}
+                                </h2>
+                                <p>
+                                    ₹{{ item.product.price|floatformat:2 }}
+                                </p>
+                                <form method="post" action="{% url 'update_cart' item.product.id %}" class="d-flex align-items-center gap-2 flex-wrap">
+                                    {% csrf_token %}
+                                    <label for="quantity-{{ item.product.id }}">
+                                        Qty:
+                                    </label>
+                                    <input
+                                        type="number"
+                                        id="quantity-{{ item.product.id }}"
+                                        name="quantity"
+                                        value="{{ item.quantity }}"
+                                        min="0"
+                                        max="{{ item.product.stock }}"
+                                        class="form-control quantity-input"
+                                        required
+                                    >
+                                    <button type="submit"
+                                            class="btn btn-outline-dark btn-sm">
+                                        Update
+                                    </button>
+                                </form>
+                                <p class="mt-2 mb-2">
+                                    <strong>
+                                        Subtotal: ₹{{ item.item_total|floatformat:2 }}
+                                    </strong>
+                                </p>
+                                <form method="post"
+                                      action="{% url 'remove_from_cart' item.product.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-link text-danger p-0">
+                                        Remove item
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="col-lg-4">
+                <div class="cart-summary">
+                    <h2>Order Summary</h2>
+                    <div class="d-flex justify-content-between mt-4">
+                        <span>Total items</span>
+                        <span>{{ total_quantity }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mt-3">
+                        <strong>Subtotal</strong>
+                        <strong>₹{{ subtotal|floatformat:2 }}</strong>
+                    </div>
+                    <p class="small text-muted mt-3">
+                        Shipping and applicable taxes will be calculated
+                        during checkout.
+                    </p>
+                    <a href="{% url 'checkout' %}" class="btn btn-dark w-100 checkout-btn">
+                        Proceed to Checkout →
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="empty-products">
+            <h2>Your cart is empty</h2>
+            <p>Discover something lovely for yourself.</p>
+            <a href="/" class="btn shop-button">Explore Products</a>
+        </div>
+    {% endif %}
+</main>
+{% endblock %}

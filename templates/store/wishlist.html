@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<main class="container py-5">
+    <h1 class="section-title mb-4">My Wishlist ♡</h1>
+    {% for message in messages %}
+        <div class="alert alert-info">{{ message }}</div>
+    {% endfor %}
+    <div class="row g-4">
+        {% for item in wishlist_items %}
+            <div class="col-6 col-lg-3">
+                <article class="product-card h-100">
+                    <a href="{% url 'product_detail' item.product.id %}" class="product-link">
+                        {% if item.product.image %}
+                            <img
+                                src="{{ item.product.image.url }}"
+                                alt="{{ item.product.name }}"
+                                class="product-image"
+                            >
+                        {% else %}
+                            <div class="product-art">
+                                {{ item.product.name|first }}
+                            </div>
+                        {% endif %}
+                        <div class="p-3">
+                            <h2 class="cart-product-name">
+                                {{ item.product.name }}
+                            </h2>
+                            <strong>
+                                ₹{{ item.product.price|floatformat:2 }}
+                            </strong>
+                        </div>
+                    </a>
+                    <div class="px-3 pb-3">
+                        <form method="post" action="{% url 'toggle_wishlist' item.product.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="wishlist">
+                            <button type="submit" class="btn btn-outline-dark btn-sm w-100">
+                                Remove from Wishlist
+                            </button>
+                        </form>
+                    </div>
+                </article>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="empty-products">
+                    <h2>Your wishlist is waiting</h2>
+                    <p>Save products you love and find them here.</p>
+                    <a href="/" class="btn shop-button">Explore Products</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

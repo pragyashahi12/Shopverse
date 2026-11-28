@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<main class="container py-5 product-detail-page">
+    <nav aria-label="breadcrumb" class="mb-4 product-breadcrumb">
+        <a href="/">Home</a>
+        <span> / </span>
+        <span>{{ product.name }}</span>
+    </nav>
+    <div class="row g-5 align-items-start">
+        <div class="col-md-6">
+            {% if product.image %}
+                <img
+                    src="{{ product.image.url }}"
+                    alt="{{ product.name }}"
+                    class="detail-image"
+                >
+            {% else %}
+                <div class="detail-placeholder">
+                    {{ product.name|first }}
+                </div>
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <p class="eyebrow">{{ product.category.name }}</p>
+            <h1 class="detail-title">{{ product.name }}</h1>
+            <p class="detail-price">
+                ₹{{ product.price|floatformat:2 }}
+            </p>
+            <p class="detail-description">
+                {{ product.description }}
+            </p>
+            {% if product.stock > 0 %}
+                <p class="stock-label">
+                    In stock: {{ product.stock }}
+                </p>
+                <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn shop-button">
+                        Add to Cart
+                    </button>
+                </form>
+            {% else %}
+                <button type="button" class="btn btn-secondary 	out-of-stock-btn" disabled>Out of Stock</button>
+            {% endif %}
+        </div>
+    </div>
+    {% if related_products %}
+        <section class="mt-5 pt-4 related-section">
+            <h2 class="section-title">You may also like</h2>
+            <div class="row g-4 mt-2">
+                {% for item in related_products %}
+                    <div class="col-6 col-lg-3">
+                        <a href="{% url 'product_detail' item.id %}"
+                           class="related-product">
+                            {% if item.image %}
+                                <img src="{{ item.image.url }}"
+                                     alt="{{ item.name }}">
+                            {% else %}
+                                <div class="related-placeholder">
+                                    {{ item.name|first }}
+                                </div>
+                            {% endif %}
+                            <h3>{{ item.name }}</h3>
+                            <strong>
+                                ₹{{ item.price|floatformat:2 }}
+                            </strong>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+</main>
+
+<!-- Product Reviews & Ratings -->
+<section class="container py-5 product-reviews">
+    <h3 class="mb-3">Customer Reviews</h3>
+    <div class="mb-4 	rating-summary">
+        {% if average_rating %}
+            <h5>{{ average_rating|floatformat:1 }} / 5 ⭐</h5>
+        {% else %}
+            <p class="text-muted">No ratings yet.</p>
+        {% endif %}
+        <p class="text-muted">
+            {{ reviews|length }} review{{ reviews|length|pluralize }}
+        </p>
+    </div>
+    {% if user.is_authenticated %}
+        <div class="card border-0 shadow-sm p-4 mb-4 	review-form-card">
+            <h5>Write a Review</h5>
+            <form method="POST" action="{% url 'add_review' product.id %}">
+                {% csrf_token %}
+                <label for="rating" class="form-label">
+                    Your Rating
+                </label>
+                <select name="rating" id="rating" class="form-select mb-3" required>
+                    <option value="">Choose a rating</option>
+                    <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+                    <option value="4">⭐⭐⭐⭐ - Very Good</option>
+                    <option value="3">⭐⭐⭐ - Good</option>
+                    <option value="2">⭐⭐ - Fair</option>
+                    <option value="1">⭐ - Poor</option>
+                </select>
+                <label for="comment" class="form-label">
+                    Your Comment
+                </label>
+                <textarea name="comment"
+                          id="comment"
+                          class="form-control mb-3"
+                          rows="4"
+                          maxlength="1000"
+                          placeholder="Share your experience...">
+                </textarea>
+
+                <button type="submit" class="btn shop-button">
+                    Submit Review
+                </button>
+            </form>
+        </div>
+    {% else %}
+        <p>
+            <a href="{% url 'login' %}?next={{ request.path }}">
+                Log in
+            </a>
+            to write a review.
+        </p>
+    {% endif %}
+    <div class="mt-4">
+        {% for review in reviews %}
+            <div class="card border-0 shadow-sm p-3 mb-3 review-card">
+                <div class="d-flex justify-content-between flex-wrap">
+                    <strong>{{ review.user.username }}</strong>
+                    <span class="review-rating">{{ review.rating }}/5 ⭐</span>
+                </div>
+                <small class="text-muted">
+                    {{ review.created_at|date:"d M Y" }}
+                </small>
+                {% if review.comment %}
+                    <p class="mt-2 mb-0">{{ review.comment }}</p>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p class="text-muted empty-reviews">
+                No reviews yet. Be the first to review this product!
+            </p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

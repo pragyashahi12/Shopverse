@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Shopverse | Shop Your World{% endblock %}</title>
+    {% load static %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+<nav class="navbar navbar-expand-lg shopverse-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand shopverse-logo" href="{% url 'home' %}">
+            <img src="{% static 'images/shopverse-logo.png' %}" alt="Shopverse Logo">
+        </a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#shopverseNav"
+                aria-controls="shopverseNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="shopverseNav">
+            <ul class="navbar-nav mx-auto align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'cart' %}">Cart</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'wishlist' %}">Wishlist</a>
+                </li>
+                {% if user.is_authenticated %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'my_orders' %}">My Orders</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'profile' %}">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-shopverse">
+                            Logout
+                        </button>
+                    </form>
+                </li>
+                {% else %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'login' %}">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-shopverse" href="{% url 'signup' %}">
+                        Sign Up
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="shopverse-main">
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="shop-footer">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-4 col-md-6">
+                <a class="footer-brand navbar-brand shopverse-logo" href="{% url 'home' %}">
+                    <img src="{% static 'images/shopverse-logo.png' %}" alt="Shopverse Logo">
+                </a>
+                <p class="footer-description">
+                    Discover your favourite products, explore new styles
+                    and enjoy a simple shopping experience with Shopverse.
+                </p>
+                <p class="footer-tagline">
+                    Shop Smart. Live Better.
+                </p>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <h5 class="footer-heading">Quick Links</h5>
+                <ul class="footer-links">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'cart' %}">Shopping Cart</a></li>
+                    <li><a href="{% url 'wishlist' %}">Wishlist</a></li>
+                    <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h5 class="footer-heading">My Account</h5>
+                <ul class="footer-links">
+                    {% if user.is_authenticated %}
+                    <li><a href="{% url 'profile' %}">My Profile</a></li>
+                    <li><a href="{% url 'my_orders' %}">Order History</a></li>
+                    {% else %}
+                    <li><a href="{% url 'login' %}">Login</a></li>
+                    <li><a href="{% url 'signup' %}">Create Account</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h5 class="footer-heading">Customer Support</h5>
+                <p class="footer-description">
+                    Need help with products or orders?
+                    Our Shopverse Assistant is here to help.
+                </p>
+                <button type="button" class="footer-chat-btn" onclick="document.getElementById('chatbot-toggle').click()">
+                    💬 Chat with us
+                </button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                &copy; {% now "Y" %} Shopverse. All Rights Reserved.
+            </p>
+            <p>Made with ♥ for your shopping experience.</p>
+        </div>
+    </div>
+</footer>
+<div id="shopverse-chatbot">
+    <button id="chatbot-toggle" type="button"
+            aria-label="Open Shopverse Assistant">
+        <span class="chatbot-toggle-icon">💬</span>
+        <span>Ask Shopverse AI</span>
+    </button>
+    <div id="chatbot-window" class="d-none">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <div class="chatbot-avatar">S</div>
+                <div>
+                    <strong>Shopverse Assistant</strong>
+                    <div class="small">● Online | Here to help you</div>
+                </div>
+            </div>
+            <button id="chatbot-close" type="button" aria-label="Close chatbot">×</button>
+        </div>
+        <div id="chatbot-messages" aria-live="polite">
+            <div class="chat-message bot-message">
+                Hi! 👋 Welcome to Shopverse.
+                Ask me about products, prices or shopping.
+            </div>
+        </div>
+        <div id="chatbot-quick-replies">
+            <button type="button" data-question="Show me products">
+                Products
+            </button>
+            <button type="button" data-question="How do I use my cart?">
+                Cart
+            </button>
+            <button type="button" data-question="What is your payment method?">
+                Payments
+            </button>
+            <button type="button" data-question="How can I track my order?">
+                My Orders
+            </button>
+            <button type="button" data-question="How can I return a product?">
+                Returns
+            </button>
+        </div>
+        <form id="chatbot-form">
+            <input id="chatbot-input" type="text"
+                   placeholder="Type your message..."
+                   aria-label="Your message"
+                   autocomplete="off"
+                   required>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
+

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<main class="container py-5 profile-page">
+    <div class="profile-card">
+        <div class="profile-avatar">
+            {{ request.user.username|first|upper }}
+        </div>
+        <p class="eyebrow mt-4">YOUR SHOPVERSE ACCOUNT</p>
+        <h1 class="detail-title">
+            Hello, {{ request.user.username }}!
+        </h1>
+        <p class="detail-description">
+            Welcome to your personal shopping space.
+        </p>
+        <div class="profile-info">
+            <p>
+                <strong>Username:</strong>
+                {{ request.user.username }}
+            </p>
+            <p>
+                <strong>Email:</strong>
+                {{ request.user.email|default:"Not added" }}
+            </p>
+        </div>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn shop-button">
+                Logout
+            </button>
+        </form>
+    </div>
+</main>
+{% endblock %}

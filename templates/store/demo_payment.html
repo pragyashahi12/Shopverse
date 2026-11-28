@@ -1,0 +1,38 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5 demo-payment-page">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card shadow-sm border-0 p-4 text-center payment-card">
+                <h1 class="mb-2">Shopverse Checkout</h1>
+                <p class="text-muted">Demo payment — no real money is charged.</p>
+                <hr>
+                <p>Order Number</p>
+                <h5>{{ order.order_number }}</h5>
+                <p class="mt-3">Amount to Pay</p>
+                <h2 class="mb-4">₹{{ order.total_amount|floatformat:2 }}</h2>
+                {% if order.payment_status == "pending" %}
+                <form method="post">
+                    {% csrf_token %}
+                    <button class="btn btn-success w-100 mb-3" name="action" value="success" type="submit">
+                        Simulate Successful Payment
+                    </button>
+                    <button class="btn btn-outline-danger w-100" name="action" value="fail" type="submit">
+                        Simulate Failed Payment
+                    </button>
+                </form>
+                {% else %}
+                <p>Payment status: {{ order.get_payment_status_display }}</p>
+                <a href="{% url 'my_orders' %}" class="btn btn-dark">
+                    View My Orders
+                </a>
+                {% endif %}
+                <small class="text-muted d-block mt-3">
+                    This is a portfolio demo, not a real payment gateway.
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

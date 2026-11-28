@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+    <h1>Checkout</h1>
+    <p>Complete your delivery details.</p>
+    <div class="row g-4 mt-2">
+        <div class="col-md-7">
+            <form method="post">
+                {% csrf_token %}
+                <label class="form-label">Full Name</label>
+                <input class="form-control mb-3" name="full_name" required>
+                <label class="form-label">Phone Number</label>
+                <input class="form-control mb-3" name="phone" type="tel" required>
+                <label class="form-label">Address</label>
+                <textarea class="form-control mb-3" name="address" rows="3" required></textarea>
+                <label class="form-label">City</label>
+                <input class="form-control mb-3" name="city" required>
+                <label class="form-label">State</label>
+                <input class="form-control mb-3" name="state" required>
+                <label class="form-label">PIN Code</label>
+                <input class="form-control mb-3" name="postal_code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+                <button class="btn btn-dark w-100 mt-3" type="submit">
+                    Continue to Demo Payment
+                </button>
+            </form>
+        </div>
+        <div class="col-md-5">
+            <div class="card p-4">
+                <h4>Order Summary</h4>
+                {% for item in cart_items %}
+                <div class="d-flex justify-content-between my-2">
+                    <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                    <span>₹{{ item.subtotal|floatformat:2 }}</span>
+                </div>
+                {% endfor %}
+                <hr>
+                <h5>Total: ₹{{ total|floatformat:2 }}</h5>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

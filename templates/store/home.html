@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- LEFT CONTENT -->
+            <div class="col-lg-6 hero-content">
+                <p class="eyebrow">
+                    WELCOME TO SHOPVERSE
+                </p>
+                <h1>
+                    Find your next
+                    <span>favourite.</span>
+                </h1>
+                <p class="hero-description">
+                    Discover fashion, electronics, home essentials
+                    and little things that make every day special.
+                    Explore products selected to make your everyday
+                    shopping more exciting.
+                </p>
+                <a href="#products" class="btn shop-button">
+                    Explore Collection
+                    <span>→</span>
+                </a>
+            </div>
+            <!-- RIGHT 3D IMAGE -->
+            <div class="col-lg-6">
+                <div class="hero-art">
+                    <!-- Background decoration -->
+                    <div class="hero-glow"></div>
+                    <div class="hero-circle hero-circle-one"></div>
+                    <div class="hero-circle hero-circle-two"></div>
+                    <!-- Main 3D image -->
+                    <div class="hero-image-frame">
+                        <img
+                            src="{% static 'images/shopverse-hero.jpg' %}"
+                            alt="Shopverse premium 3D shopping collection"
+                            class="hero-3d-image"
+                        >
+                    </div>
+                    <!-- Small decorative elements -->
+                    <div class="hero-floating-dot dot-one"></div>
+                    <div class="hero-floating-dot dot-two"></div>
+                    <div class="hero-floating-dot dot-three"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="container py-5" id="categories">
+    <p class="eyebrow">EXPLORE YOUR WORLD</p>
+    <h2 class="section-title">Shop by Category</h2>
+    <p class="category-subtitle">
+        Discover products for every part of your life.
+    </p>
+    <div class="row g-4 mt-3">
+        <!-- Fashion -->
+        <div class="col-6 col-lg-3">
+            <div class="category-card">
+                <img src="{% static 'images/fashion-category.jpg' %}"
+                     alt="Fashion collection">
+                <div class="category-content">
+                    <h3>Fashion</h3>
+                    <p>Explore the latest fashion trends with stylish clothing, 
+                        footwear, and accessories for everyday wear and special occasions. 
+                        Discover versatile styles that help you express your personality and 
+                        create your perfect look.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- Electronics -->
+        <div class="col-6 col-lg-3">
+            <div class="category-card">
+                <img src="./static/images/Electronics-category.jpg"
+                     alt="Electronics collection">
+                <div class="category-content">
+                    <h3>Electronics</h3>
+                    <p>Discover useful electronic gadgets and accessories designed for work, 
+                        entertainment, communication, and everyday convenience. Find technology 
+                        essentials that complement your digital lifestyle.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- Home & Living -->
+        <div class="col-6 col-lg-3">
+            <div class="category-card">
+                <img src="./static/images/home&living-category.jpg"
+                     alt="Home and living collection">
+                <div class="category-content">
+                    <h3>Home &amp; Living</h3>
+                    <p>Make your home more comfortable, functional, and beautiful
+                       with thoughtfully selected home decor, kitchen essentials, 
+                       and everyday household products. Find items that bring style 
+                       and convenience to your living spaces.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- Lifestyle -->
+        <div class="col-6 col-lg-3">
+            <div class="category-card">
+                <img src="./static/images/lifestyle-category.jpg"
+                     alt="Lifestyle collection">
+                <div class="category-content">
+                    <h3>Lifestyle</h3>
+                    <p>Discover practical and stylish products that make everyday life 
+                        easier and more enjoyable. Explore personal accessories, travel 
+                        essentials, fitness items, and useful products for your daily routine.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- Beauty & Personal Care -->
+        <div class="col-6 col-lg-3">
+            <div class="category-card">
+                <img src="./static/images/Beauty & Personal Care.jpg"
+                     alt="Beauty and personal care collection">
+                <div class="category-content">
+                    <h3>Beauty &amp; Personal Care</h3>
+                    <p>Take care of yourself with a range of skincare, beauty, 
+                        haircare, and personal grooming products. Discover everyday 
+                        essentials to support your self-care routine and personal style.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- Books & Stationery -->
+        <div class="col-6 col-lg-3">
+            <div class="category-card">
+                <img src="./static/images/Books & Stationery.jpg"
+                     alt="Books and stationery collection">
+                <div class="category-content">
+                    <h3>Books &amp; Stationery</h3>
+                    <p>Find books, notebooks, pens, planners, and stationery essentials
+                       for studying, working, and creative projects. Stay organised and 
+                       make learning and everyday tasks more enjoyable with useful supplies.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- Sports & Fitness -->
+        <div class="col-6 col-lg-3">
+            <div class="category-card">
+                <img src="./static/images/Sports & Fitness.jpg"
+                     alt="Sports and fitness collection">
+                <div class="category-content">
+                    <h3>Sports &amp; Fitness</h3>
+                    <p>Support your active lifestyle with fitness equipment, workout accessories,
+                       and sports essentials. Whether you exercise at home, at the gym, or outdoors, 
+                       find useful products to complement your fitness routine.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- Gifts & Celebration -->
+        <div class="col-6 col-lg-3">
+            <div class="category-card">
+                <img src="./static/images/gift-category.jpg"
+                     alt="Gifts and celebration collection">
+                <div class="category-content">
+                    <h3>Gifts &amp; Celebration</h3>
+                    <p>Make every occasion special with thoughtful gifts, 
+                        decorative items, greeting cards, and celebration essentials. 
+                        Discover products for birthdays, anniversaries, festivals, 
+                        and memorable moments with family and friends.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="product-section py-5" id="products">
+    <div class="container">
+        <p class="eyebrow">YOUR NEXT GOOD FIND</p>
+        <h2 class="section-title">Featured collection</h2>
+        <form method="get" action="#products" class="product-filters mt-4 mb-4">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-4">
+                    <label for="search" class="form-label">
+                        Search products
+                    </label>
+                    <input type="search" name="q" id="search" class="form-control" placeholder="Search by name..." value="{{ search_query }}">
+                </div>
+                <div class="col-6 col-md-3">
+                    <label for="category" class="form-label">
+                        Category
+                    </label>
+                    <select name="category" id="category"
+                            class="form-select">
+                        <option value="">All categories</option>
+                        {% for category in categories %}
+                            <option
+                                value="{{ category.id }}"
+                                {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}
+                            >
+                                {{ category.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-6 col-md-3">
+                    <label for="sort" class="form-label">
+                        Sort by
+                    </label>
+                    <select name="sort" id="sort" class="form-select">
+                        <option value="">Newest first</option>
+                        <option value="price_low"
+                            {% if sort_by == 'price_low' %}selected{% endif %}>
+                            Price: Low to high
+                        </option>
+                        <option value="price_high"
+                            {% if sort_by == 'price_high' %}selected{% endif %}>
+                            Price: High to low
+                        </option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-2">
+                    <button type="submit"
+                            class="btn shop-button w-100">
+                        Apply
+                    </button>
+                </div>
+            </div>
+        </form>
+        <p class="text-muted">
+            {% if search_query %}
+                Search results for "{{ search_query }}"
+            {% else %}
+                Explore our collection
+            {% endif %}
+        </p>
+        <div class="row g-4 mt-2">
+            {% for product in products %}
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <article class="product-card">
+                        <a href="{% url 'product_detail' product.id %}"
+                           class="product-link">
+                            {% if product.image %}
+                                <img
+                                    src="{{ product.image.url }}"
+                                    alt="{{ product.name }}"
+                                    class="product-image"
+                                >
+                            {% else %}
+                                <div class="product-art">
+                                    {{ product.name|first }}
+                                </div>
+                            {% endif %}
+                            <div class="p-3">
+                                <small class="product-category">
+                                    {{ product.category.name }}
+                                </small>
+                                <h3>{{ product.name }}</h3>
+                                <p>
+                                    {{ product.description|truncatewords:12 }}
+                                </p>
+                                <strong>
+                                    ₹{{ product.price|floatformat:2 }}
+                                </strong>
+                            </div>
+                        </a>
+                        <div class="px-3 pb-3">
+                            <div class="d-flex gap-2 flex-wrap">
+                                <a href="{% url 'product_detail' product.id %}" class="btn shop-button btn-sm">View details</a>
+                                <form method="post" action="{% url 'add_to_cart' product.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-outline-dark btn-sm">Add to Cart</button>
+                                </form>
+                                {% if request.user.is_authenticated %}
+                                    <form method="post" action="{% url 'toggle_wishlist' product.id %}">
+                                        {% csrf_token %}
+                                            <input type="hidden" name="next" value="/#products">
+                                            <button type="submit" class="btn btn-outline-dark btn-sm" aria-label="Toggle wishlist for {{ product.name }}">♡</button>
+                                    </form>
+                                {% else %}
+                                    <a href="{% url 'login' %}"class="btn btn-outline-dark btn-sm"aria-label="Login to save {{ product.name }} to wishlist">♡</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="empty-products">
+                        <h3>No products found</h3>
+                        <p>Try another search or choose a different category.</p>
+                        <a href="/" class="btn shop-button">
+                            Clear filters
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
